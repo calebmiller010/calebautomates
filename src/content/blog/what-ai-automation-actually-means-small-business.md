@@ -43,7 +43,7 @@ The pattern I'd use for client work is simple: AI drafts, a person approves.
 
 In that kind of work, the AI never sends the final email, publishes the final document, or makes the final call on its own. It gets the work to a reviewable draft. A person looks at it, corrects anything that's off, and decides whether it goes out. If the AI gets something wrong, it gets caught before it matters, not after.
 
-I work alone, and small-business automation is the newest part of my work. What I do have is a real system I built as a volunteer for my church: a pipeline that turns each service recording into a transcript, cleans it up with AI and emails a formatted Word document. It's not a paid engagement. It's been in use since early 2026, and it still needs me now and then, for example when a run has to be started by hand or a file fails to convert.
+I work alone, and small-business automation is the newest part of my work. What I do have is a real system I built as a volunteer for my church: a pipeline that turns each service recording into a transcript, cleans it up with AI and emails a formatted Word document. It's not a paid engagement. It's been in use since mid-2025, and it still needs me now and then, for example when a run has to be started by hand or a file fails to convert.
 
 The church pipeline is simpler than that pattern. It emails a cleaned-up transcript to a set list, with no review step, because a transcript is low risk. A customer email would get a review step.
 

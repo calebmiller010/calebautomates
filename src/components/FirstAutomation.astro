@@ -3,11 +3,11 @@
 // optional done-for-you monthly service. Number-free: no prices on the site yet.
 import { BOOKING_URL, CONTACT_MAILTO, CTA_PRIMARY, CTA_EMAIL } from '../lib/links';
 const steps = [
-  { title: 'We talk for 20 minutes', desc: 'Tell me which job keeps waiting on someone. The call is free, and no tech words are needed.' },
-  { title: 'I watch the job being done', desc: 'An hour or so with the person who does it. You get a one-page list of each step and what would replace it.' },
-  { title: 'You get a fixed price', desc: 'Scope and price in writing before any work starts. Your first project with me is discounted.' },
-  { title: 'I build it with a way back', desc: 'I test it on your real data and walk the person through it.' },
-  { title: 'I keep it running', desc: 'After a short handoff, the repeating steps and the upkeep are mine, not your staff\'s. I watch it, fix what breaks, and bring you only what needs your approval. That part is a monthly fee, agreed in writing.' },
+  { title: 'We talk for 20 minutes', desc: 'Free, and no tech words needed.' },
+  { title: 'I watch the job being done', desc: 'About an hour. You get a one-page list of the steps.' },
+  { title: 'You get a fixed price', desc: 'In writing before work starts. The first project is discounted.' },
+  { title: 'I build it with a way back', desc: 'Tested on your real data. The old way stays until it works.' },
+  { title: 'I keep it running', desc: 'A monthly fee. After a short handoff, I fix what breaks and bring you only the decisions.' },
 ];
 ---
 
@@ -16,14 +16,8 @@ const steps = [
     <div class="fa-card">
       <div class="eyebrow fa-eyebrow">Start here</div>
       <h2 class="title title--card fa-title">One job first</h2>
-      <p class="fa-lead">We start with one job, not a big project. Your first project is discounted, and the price is fixed and written down before I build anything. After that, I can keep it running for you month to month.</p>
-      <ul class="fa-list" role="list">
-        <li><span class="fa-check" aria-hidden="true">✓</span> One working tool or automation for one job. Not a platform, and not a phase one.</li>
-        <li><span class="fa-check" aria-hidden="true">✓</span> The old way stays until the new one works, and earlier versions are kept.</li>
-        <li><span class="fa-check" aria-hidden="true">✓</span> The accounts, the code and a short note on how it runs are yours. If you ever want to walk away from me, you can.</li>
-      </ul>
+      <p class="fa-lead">One job, not a big project. You own what I build.</p>
 
-      <h3 class="title title--small fa-how">How it goes</h3>
       <ol class="fa-steps" role="list">
         {steps.map((s, i) => (
           <li class="fa-step">
@@ -36,7 +30,6 @@ const steps = [
         ))}
       </ol>
 
-      <p class="fa-terms">Prices are set in writing before work starts: a fixed price for the first project, and a monthly fee if I keep it running.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener">
           {CTA_PRIMARY}
@@ -57,14 +50,9 @@ const steps = [
   .fa-eyebrow { color: var(--color-primary); }
   .fa-title { margin: 0 0 var(--space-3); }
   .fa-lead { font-size: var(--text-base); color: var(--color-text-muted); margin: 0 0 var(--space-5); max-width: 58ch; }
-  .fa-list { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
-  .fa-list li { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-text); }
-  .fa-check { color: var(--color-primary); font-weight: 700; flex-shrink: 0; }
-  .fa-how { margin: 0 0 var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
   .fa-steps { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
   .fa-step { display: grid; grid-template-columns: 1.75rem 1fr; gap: var(--space-3); align-items: baseline; }
   .fa-step-num { font-size: var(--text-lg); color: var(--color-primary); }
   .fa-step-title { font-size: var(--text-base); font-weight: 600; color: var(--color-text); }
   .fa-step-desc { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-1) 0 0; max-width: 54ch; }
-  .fa-terms { font-size: var(--text-sm); color: var(--color-text); font-weight: 500; margin: 0 0 var(--space-6); max-width: 54ch; }
 </style>

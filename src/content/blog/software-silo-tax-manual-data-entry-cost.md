@@ -81,7 +81,7 @@ That's the background I bring to a small business's version of the same problem:
 
 I work alone, and small-business automation is the newest part of my work. You talk to the person who'll build your system, not an account manager who hands it to someone junior.
 
-What I can show you is something I built: a content pipeline for my church, done as volunteer work, not a paid engagement. Each service recording becomes a transcript, an AI step cleans it up, and a formatted Word document is emailed out. Members manage their own notification subscriptions. It's been in use since early 2026, and it still needs me now and then, for example when a run has to be started by hand or a file fails to convert.
+What I can show you is something I built: a content pipeline for my church, done as volunteer work, not a paid engagement. Each service recording becomes a transcript, an AI step cleans it up, and a formatted Word document is emailed out. Members manage their own notification subscriptions. The pipeline has been in use since mid-2025, and the announcements site since early 2026. The pipeline still needs me now and then, for example when a run has to be started by hand or a file fails to convert.
 
 The pipeline is real, and it's a fair example of the kind of connective work I build: get systems talking, and make it boring and reliable instead of clever and fragile.
 

@@ -30,7 +30,7 @@ I want to be precise about this, because the word "automated" gets used loosely.
 
 Each service recording goes in. The pipeline turns it into a transcript, an AI step cleans the transcript up, and a formatted Word document is emailed out. Members manage their own notification subscriptions, so nobody has to maintain a mailing list by hand.
 
-It has been in use since early 2026. It still needs me now and then: sometimes a run has to be started by hand, and sometimes a file fails to convert and I have to step in. It reduces the weekly work. It does not run without me.
+The transcription pipeline has been in use since mid-2025, and the announcements site since early 2026. It still needs me now and then: sometimes a run has to be started by hand, and sometimes a file fails to convert and I have to step in. It reduces the weekly work. It does not run without me.
 
 ## What almost didn't work
 

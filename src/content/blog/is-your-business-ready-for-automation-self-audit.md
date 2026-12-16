@@ -89,7 +89,7 @@ I've spent nine years building this kind of thing. First I worked inside a healt
 
 Small-business automation is the newest part of my work, and I don't have a wall of testimonials to point to.
 
-What I do have is one real system, built for free as a volunteer project, not a paid client: a content pipeline for my church. Each service recording becomes a transcript, an AI step cleans it up, and a formatted Word document gets emailed out. Members manage their own notification subscriptions. It's been in use since early 2026. It still needs me now and then, for example when a run has to be started by hand or a file fails to convert.
+What I do have is one real system, built for free as a volunteer project, not a paid client: a content pipeline for my church. Each service recording becomes a transcript, an AI step cleans it up, and a formatted Word document gets emailed out. Members manage their own notification subscriptions. The pipeline has been in use since mid-2025, and the announcements site since early 2026. It still needs me now and then, for example when a run has to be started by hand or a file fails to convert.
 
 So that's my background: engineering experience at scale, and small systems in real use at my church.
 
