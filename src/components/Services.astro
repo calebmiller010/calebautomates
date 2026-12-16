@@ -1,21 +1,26 @@
 ---
-import WatchItWork from './WatchItWork.astro';
-
-const services = [
+// "What I take on" (2026-12-16): the offers, not tech categories.
+// Buyer-language examples wait for the owner conversations (step 2c).
+const offers = [
   {
-    title: 'Document & Content Pipelines',
-    desc: 'Raw input goes in — formatted, accurate output comes out automatically. No manual transcription, formatting, or distribution.',
-    eg: 'E.g. meeting notes → structured summaries → auto-emailed to your team. Or: audio/video → transcription → formatted report.',
+    title: 'The job that waits on someone',
+    desc: 'A job your staff can only finish by chasing someone, or by redoing the same steps every week. I watch it being done, then build the tool that does it.',
+    note: 'Earlier versions are kept, so a mistake can be undone.',
   },
   {
-    title: 'Client Communication Automation',
-    desc: 'Follow-ups, onboarding sequences, status updates, and reminders — triggered automatically based on what\'s happening in your business.',
-    eg: 'E.g. new lead fills form → CRM updated → personalized follow-up sent → you\'re notified only if they reply.',
+    title: 'I run it after it\'s built',
+    desc: 'I watch for failures, fix what breaks and handle the odd cases. Decisions still come to you.',
+    note: 'A monthly fee, agreed in writing.',
   },
   {
-    title: 'Internal Ops & Reporting',
-    desc: 'Data that lives in multiple places gets pulled together, processed, and delivered as a clean report — on schedule, every time.',
-    eg: 'E.g. weekly ops dashboard built automatically from your existing tools, delivered to your inbox every Monday morning.',
+    title: 'Who owns your tech?',
+    desc: 'If your website or cloud account came from someone who has moved on, I find out who holds the logins, the backups and the bills.',
+    note: 'You get a ranked list of what to fix first.',
+  },
+  {
+    title: 'Partnerships',
+    desc: 'For trade businesses with more work than the office can handle. Part of my pay depends on the business growing.',
+    note: '<a class="btn btn--link" href="/partners/">How a partnership works &rarr;</a>',
   },
 ];
 ---
@@ -23,29 +28,20 @@ const services = [
 <section id="services">
   <div class="container">
     <div class="section-head">
-      <div class="eyebrow">Services</div>
-      <h2 class="title title--section">What I build</h2>
-      <p class="lede">Three kinds of systems, one outcome: less manual work.</p>
+      <div class="eyebrow">Work with me</div>
+      <h2 class="title title--section">What I take on</h2>
     </div>
-
     <ul class="svc-list" role="list">
-      {services.map((s) => (
+      {offers.map((s) => (
         <li class="svc-row">
           <h3 class="title title--small svc-title">{s.title}</h3>
           <div class="svc-body">
             <p class="svc-desc">{s.desc}</p>
-            <p class="svc-eg">{s.eg}</p>
+            <p class="svc-eg" set:html={s.note} />
           </div>
         </li>
       ))}
     </ul>
-
-    <details class="svc-demo">
-      <summary class="svc-demo-summary">See an example run</summary>
-      <div class="svc-demo-body">
-        <WatchItWork />
-      </div>
-    </details>
   </div>
 </section>
 

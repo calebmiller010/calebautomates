@@ -1,44 +1,38 @@
 ---
-title: The onboarding bottleneck that automated itself away
+title: Customer file mapping, from manual work to a reviewable draft
 client: Engineering career · technical lead at a fintech company
-summary: Bringing on each new customer meant engineers hand-mapping that customer's data files into the internal system — slow, manual work every time, and a ceiling on growth. I led the build of an integration platform that drafts the mapping automatically — projected by the company to save millions a year in onboarding time.
+summary: Bringing on each new customer meant engineers hand-mapping that customer's data files into the internal system. It was slow, manual work every time. I led the build of an integration platform that drafts the mapping automatically. The company projected it would save millions a year in onboarding time.
 order: 4
 featured: false
 metrics:
   - { value: "Millions/yr", label: "Projected onboarding savings" }
-  - { value: "Manual → reviewable draft", label: "Per-customer file mapping" }
-tags: ["System integration", "Data mapping", "Onboarding automation", "Runs unattended"]
+  - { value: "Manual to reviewable draft", label: "Per-customer file mapping" }
+tags: ["System integration", "Data mapping", "Onboarding automation"]
 published: true
 ---
 
 Every new customer arrived with their own data, in their own format. Bringing them on meant an
-engineer sitting down and mapping that customer's files into the company's internal system — by
+engineer sitting down and mapping that customer's files into the company's internal system, by
 hand, from scratch, every single time. It was **slow, manual engineering work for every customer**.
-
-It was slow and error-prone, but the real cost was subtler: it put growth on a leash. The more
-customers the business won, the more engineering it burned just to onboard them. Success made the
-bottleneck worse.
 
 ## What I built
 
-As the platform's technical lead, I drove the architecture and much of the build of an integration platform that automated the file-mapping.
+As the platform's technical lead, I led the architecture of an integration platform that drafts the file mapping.
 Instead of an engineer translating each new customer's data by hand, the platform did the
-first pass itself — taking customer files in whatever shape they arrived and producing a mapping
+first pass itself. It took customer files in whatever shape they arrived and produced a mapping
 into the internal model that an engineer reviews instead of building from scratch.
 
 Onboarding stopped being a from-scratch engineering project and became a review.
 
 ## The result
 
-The hand-mapping that had eaten engineering time on every customer became a review step, freeing the engineering
-team to build product instead of doing data translation by hand. The company projected the savings
-in the **millions of dollars a year** in onboarding time alone. And because onboarding no longer scaled with headcount,
-growth stopped being throttled by it.
+The hand-mapping became a review of a drafted mapping. The company projected that would save
+**millions of dollars a year** in onboarding time.
 
 ## Why this matters for a business like yours
 
 Most businesses have a smaller version of this exact problem: data arriving in one shape that
-someone re-keys into another, over and over — invoices into the accounting system, orders into
+someone re-keys into another, over and over: invoices into the accounting system, orders into
 the CRM, spreadsheets into a database. That re-keying is usually the first thing worth automating.
 This was that same problem at fintech scale, but the principle is identical whether it's customer
 files or the ones landing in your inbox this week.

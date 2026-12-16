@@ -1,29 +1,23 @@
 ---
-// The real OPBC/church content-automation pipeline, visualized (2026-07-03, from a deep code
-// + n8n mining pass). Shows EXACTLY what the system does, generalized + show-safe: no real
-// domain, subscribers, or private content — the pattern/flow only. Each stage carries the real
-// ("church") label plus a "your business" parallel so a prospect sees the pattern transfers.
-// Pure CSS/HTML (no JS) — a mobile-first vertical pipeline that can't render broken.
-
+// The church content pipeline, visualized. Revised 2026-12-16: only steps the church code
+// supports; no approval gate, no workflow counts. Pure CSS/HTML, no JS.
 const stages = [
-  { n: 1, lane: 'Automated ingest', label: 'A recording is uploaded', parallel: 'Your raw input arrives', desc: 'A file drop or a newly published video kicks off the whole run. No dashboard, no button — just the upload someone was already doing.' },
-  { n: 2, lane: 'Automated ingest', label: 'A gatekeeper checks it', parallel: 'Rules decide it’s worth processing', desc: 'Validates it’s the right file on the right day, and locks it so the same item is never processed twice.' },
-  { n: 3, lane: 'AI processing · unattended', label: 'It’s transcribed', parallel: 'Speech becomes text', desc: 'The audio turns into a full transcript on compute that scales to zero when idle — you only pay when it runs.' },
-  { n: 4, lane: 'AI processing · unattended', label: 'AI cleans it up', parallel: 'AI polishes your content', desc: 'An AI pass fixes readability and formatting while preserving every detail — cleanup, not summarizing.' },
-  { n: 5, lane: 'AI processing · unattended', label: 'AI structures & drafts', parallel: 'AI builds the deliverable', desc: 'Splits it into sections, builds the branded document, updates the website and video chapters, and drafts the announcements.', fans: ['branded doc / PDF', 'website page', 'video chapters'] },
-  { n: 6, lane: 'The one human step', label: 'You approve', parallel: 'One human sign-off', desc: 'The draft waits in a review queue. A person opens it, edits if needed, and clicks approve. Nothing reaches anyone without this.', gate: true },
-  { n: 7, lane: 'Distribute', label: 'Sent to the right people', parallel: 'Delivered to your audience', desc: 'Filtered by each subscriber’s preferences, personalized, and sent at a safe rate — plus a published web copy. Subscribers manage their own preferences.' },
+  { n: 1, lane: 'Start', label: 'A recording is uploaded', parallel: 'upload', desc: 'The upload starts the run. Some weeks I start it by hand.' },
+  { n: 2, lane: 'AI processing', label: 'It is transcribed', parallel: 'transcript', desc: 'The audio becomes a transcript.' },
+  { n: 3, lane: 'AI processing', label: 'AI cleans it up', parallel: 'cleaned transcript', desc: 'An AI pass fixes readability and formatting.' },
+  { n: 4, lane: 'Build', label: 'A document is built', parallel: 'Word document', desc: 'The pipeline builds a Word document from a template. Workflows post the service to the church website and add chapter markers to the video.', fans: ['Word document', 'website post', 'video chapters'] },
+  { n: 5, lane: 'Send', label: 'It goes out', parallel: 'email and notifications', desc: 'The document is emailed to a set list. Members choose which service notifications they get on a small site.' },
 ];
 ---
 
 <div class="pipe">
   <div class="pipe-caption-top">
-    <strong>How it actually works.</strong> A real content-automation system I built and run in production — one upload in, polished branded deliverables out, with exactly one human approval before anything reaches an audience.
+    <strong>How it works.</strong> A content pipeline I built for my church and still look after. One upload goes in; a formatted document, a website update and notifications come out.
   </div>
 
   <ol class="pipe-steps" role="list">
     {stages.map((s) => (
-      <li class={`pipe-step${s.gate ? ' is-gate' : ''}`}>
+      <li class="pipe-step">
         <div class="pipe-rail"><span class="pipe-num">{s.n}</span></div>
         <div class="pipe-body">
           <div class="eyebrow pipe-lane">{s.lane}</div>
@@ -32,13 +26,11 @@ const stages = [
           {s.fans && (
             <div class="pipe-fans">{s.fans.map((f) => <span class="pipe-chip">{f}</span>)}</div>
           )}
-          {s.gate && <div class="pipe-gate-note">The only place the flow pauses for a person.</div>}
         </div>
       </li>
     ))}
   </ol>
 
-  <div class="pipe-rail-note">Every step is cached &amp; idempotent · any failure alerts a human · ~12 automated workflows, ~1&nbsp;hr/month of upkeep.</div>
 </div>
 
 <style>
@@ -60,9 +52,4 @@ const stages = [
   .pipe-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: var(--space-2) 0 0; max-width: 56ch; }
   .pipe-fans { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
   .pipe-chip { font-size: var(--text-xs); color: var(--color-text-muted); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-full); padding: 2px var(--space-3); }
-  /* the human gate — visually distinct */
-  .pipe-step.is-gate .pipe-num { color: var(--color-bg); background: var(--color-primary); border-color: var(--color-primary); }
-  .pipe-step.is-gate .pipe-body { background: color-mix(in srgb, var(--color-primary) 8%, transparent); border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border)); border-radius: var(--radius-lg, var(--radius-md)); padding: var(--space-4) var(--space-5) var(--space-5); margin-left: calc(-1 * var(--space-2)); }
-  .pipe-gate-note { font-size: var(--text-xs); font-weight: 600; color: var(--color-primary); margin-top: var(--space-3); }
-  .pipe-rail-note { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.6; margin-top: var(--space-4); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
 </style>

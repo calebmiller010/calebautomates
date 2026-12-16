@@ -1,27 +1,83 @@
 ---
+// Home hero (2026-12-16, v2): short headline and lede on the left, the three-step offer on the
+// right. The pitch is "I take the repeating work off your staff" within FACTS limits: a short
+// handoff, decisions still go to the owner, no hours-saved numbers.
 import { BOOKING_URL, CTA_PRIMARY } from '../lib/links';
+
+const how = [
+  { t: 'One job first', d: 'A fixed price, in writing. The first project is discounted.' },
+  { t: 'I keep it running', d: 'A monthly fee. After a short handoff, fixes and upkeep are mine, and decisions come to you.' },
+  { t: 'You own it', d: 'Your accounts and your code. The old way stays until the new one works.' },
+];
 ---
 
 <section id="hero">
-  <div class="container">
-    <div class="eyebrow">Automation &amp; Systems Consulting · Kansas City</div>
-    <h1 class="title title--hero hero-h1">Systems that run your business without you.</h1>
-    <p class="lede hero-lede">I help small businesses optimize and scale — automating the repetitive work, connecting the tools that don’t talk to each other, and building systems that keep running when you’re not in the room.</p>
-    <div class="btn-row">
-      <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn btn--primary">
-        {CTA_PRIMARY}
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="/portfolio/" class="btn btn--link">See the work →</a>
+  <div class="container hero-grid">
+    <div class="hero-main">
+      <div class="eyebrow">Office work, built and kept running · Kansas City</div>
+      <h1 class="title hero-h1">I take over the dull, repeating office work.</h1>
+      <p class="lede hero-lede">For owner-run teams of about 5 to 50. I build the tool, then keep it running so your staff don't have to.</p>
+      <div class="btn-row">
+        <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn btn--primary">
+          {CTA_PRIMARY}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="/portfolio/" class="btn btn--link">See the work →</a>
+      </div>
+      <p class="hero-note">The first call is free. If there's nothing worth building, I'll say so.</p>
     </div>
-    <p class="hero-note">The first call is free — I'll find you at least 5 hours a week back, or tell you straight there's nothing worth building.</p>
-    <p class="hero-note hero-proof-line">Nine years building production software in healthcare, fintech, and government work — now systems for small businesses and local organizations in Kansas City.</p>
+
+    <aside class="hero-card" aria-label="How it works">
+      <div class="hero-card-head">How it works</div>
+      <ol class="hero-steps" role="list">
+        {how.map((s, i) => (
+          <li class="hero-step">
+            <span class="stat hero-num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <div class="hero-step-t">{s.t}</div>
+              <p class="hero-step-d">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="hero-card-foot">Nine years building production software in healthcare, fintech and government work.</p>
+    </aside>
   </div>
 </section>
 
 <style>
-  .hero-h1 { margin-bottom: var(--space-6); }
-  .hero-lede { margin-bottom: var(--space-8); }
-  .hero-note { margin-top: var(--space-5); font-size: var(--text-sm); line-height: 1.5; color: var(--color-text-muted); max-width: 54ch; }
-  .hero-proof-line { margin-top: var(--space-8); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(var(--space-8), 5vw, var(--space-16));
+    align-items: center;
+  }
+  .hero-h1 {
+    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: var(--display-tracking);
+    max-width: 19ch;
+    margin-bottom: var(--space-5);
+  }
+  .hero-lede { max-width: 40ch; margin-bottom: var(--space-8); }
+  .hero-note { margin-top: var(--space-5); font-size: var(--text-sm); line-height: 1.5; color: var(--color-text-muted); max-width: 46ch; }
+
+  .hero-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+    border-radius: var(--radius-xl);
+    padding: clamp(var(--space-5), 3vw, var(--space-8));
+  }
+  .hero-card-head { font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-primary); margin-bottom: var(--space-5); }
+  .hero-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-5); }
+  .hero-step { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; max-width: none; }
+  .hero-num { font-size: var(--text-lg); color: var(--color-primary); }
+  .hero-step-t { font-size: var(--text-base); font-weight: 600; color: var(--color-text); line-height: 1.3; }
+  .hero-step-d { font-size: var(--text-sm); line-height: 1.5; color: var(--color-text-muted); margin-top: var(--space-1); }
+  .hero-card-foot { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-sm); line-height: 1.5; color: var(--color-text-muted); }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
 </style>

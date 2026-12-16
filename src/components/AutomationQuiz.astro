@@ -2,10 +2,10 @@
 // The automation-value quiz (2026-07-03). Progressive: everyone takes the fast 5-question
 // read (Concept A); anyone unsure or who opts in continues into the deeper department-by-
 // department diagnostic (Concept B). Voice = C/B blend (warm + a little cost-of-inaction
-// edge). Honest by construction — every number is arithmetic on the visitor's OWN answers,
+// edge). Honest by construction, every number is arithmetic on the visitor's OWN answers,
 // shown as a RANGE, with a plain "estimate, not a promise" disclaimer and a transparent
 // "show the math". No score, no benchmark, no invented stat. The time question is answered
-// by TAPPING a band (team-wide load, described in per-person units) — no typing, no math —
+// by TAPPING a band (team-wide load, described in per-person units), no typing, no math , 
 // which is lower-friction AND removes the false-precision/edge-case failure modes of a
 // free-text hours field. Client-side only (no backend); lead capture = pre-filled mailto,
 // same idiom as CostCalculator.astro. Reuses design tokens + links.ts.
@@ -17,7 +17,7 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
     <div class="quiz-head">
       <div class="eyebrow">Free · about 2 minutes · no email needed</div>
       <h1 class="title title--section quiz-title">What's all that manual work really costing you?</h1>
-      <p class="quiz-intro">Five quick taps about the work your team still does by hand — no typing, no math. You'll get an honest, rough estimate of the time and money on the table, built entirely from your own answers. No sign-up to see it.</p>
+      <p class="quiz-intro">Five quick taps about the work your team still does by hand. No typing, no math. You'll get a rough estimate of what that work costs in time and money, built entirely from your own answers. No sign-up to see it.</p>
     </div>
 
     <div class="quiz-shell">
@@ -42,7 +42,7 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
     const BOOKING = BOOKING_URL;
     const CONTACT_EMAIL = EMAIL;
     const BOOK_LABEL = CTA_PRIMARY;
-    // Web3Forms access key (public / client-safe — it only permits submitting this form,
+    // Web3Forms access key (public / client-safe, it only permits submitting this form,
     // which emails Caleb). Get one in ~30s at https://web3forms.com (enter your email).
     const W3F_KEY = '5353a62b-b901-4303-93a6-33663ed1addf';
     const WEEKS = 48, DEFAULT_RATE = 35;
@@ -50,17 +50,17 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
     const money = (n) => '$' + Math.round(n).toLocaleString();
     const r500 = (n) => Math.round(n / 500) * 500;
     const r5 = (n) => Math.round(n / 5) * 5;
-    const rngH = (lo, hi) => (lo === hi ? 'about ' + lo.toLocaleString() : '~' + lo.toLocaleString() + '–' + hi.toLocaleString());
-    const rngC = (lo, hi) => (lo === hi ? 'about ' + money(lo) : money(lo) + '–' + money(hi));
+    const rngH = (lo, hi) => (lo === hi ? 'about ' + lo.toLocaleString() : '~' + lo.toLocaleString() + ' to ' + hi.toLocaleString());
+    const rngC = (lo, hi) => (lo === hi ? 'about ' + money(lo) : money(lo) + ' to ' + money(hi));
 
     // ---- the time-load bands (team-wide, described in per-person units) ----
-    // [id, label, low hrs/week, high hrs/week] — the low/high give an honest range for free.
+    // [id, label, low hrs/week, high hrs/week], the low/high give an honest range for free.
     const LOAD_BANDS = [
       ['light', 'A couple of hours a week, tops', 1, 5],
       ['chunk', 'Roughly a day a week', 6, 12],
       ['half', 'Two or three days a week', 15, 28],
-      ['full', 'Someone’s entire job', 36, 44],
-      ['multi', 'Two or three people’s jobs', 60, 110],
+      ['full', 'Someone\'s entire job', 36, 44],
+      ['multi', 'Two or three people\'s jobs', 60, 110],
       ['dept', 'A whole department', 120, 170],
     ];
     const loadBand = (id) => LOAD_BANDS.find((b) => b[0] === id);
@@ -68,21 +68,21 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
 
     // ---- Stage A ----
     const A_Q = [
-      { id: 'team', q: 'First up — how big’s the team we’re doing this for?', opts: [['solo', 'Just me'], ['1-4', '1–4 people'], ['5-15', '5–15 people'], ['16-50', '16–50 people'], ['50+', '50+ people']] },
+      { id: 'team', q: 'First up: how big is the team we\'re doing this for?', opts: [['solo', 'Just me'], ['1-4', '1 to 4 people'], ['5-15', '5 to 15 people'], ['16-50', '16 to 50 people'], ['50+', '50+ people']] },
       { id: 'where', q: 'Where does the by-hand, repetitive stuff pile up most?', opts: [['data-entry', 'Re-keying & data entry'], ['follow-ups', 'Chasing follow-ups & client comms'], ['reports', 'Rebuilding the same reports & spreadsheets'], ['scheduling', 'Scheduling & intake'], ['other', 'Honestly? A bit of everything']] },
-      { id: 'tools', q: 'How many tools does that work bounce between?', opts: [['one', 'Mostly just one'], ['disconnected', 'Two or three that don’t talk'], ['mess', 'Four-plus — it’s a mess']] },
+      { id: 'tools', q: 'How many tools does that work bounce between?', opts: [['one', 'Mostly just one'], ['disconnected', 'Two or three that don\'t talk'], ['mess', 'Four or more, and it\'s a mess']] },
       { id: 'load', q: 'Roughly how much time a week does your team spend on it, all told?', opts: LOAD_BANDS.map((b) => [b[0], b[1]]) },
-      { id: 'buy', q: 'If this just… stopped being manual — what would you do with the time back?', opts: [['clients', 'Actually focus on clients & sales'], ['errors', 'Stop the costly slip-ups'], ['stress', 'Take the pressure off the day'], ['grow', 'Grow without hiring']] },
+      { id: 'buy', q: 'If this stopped being manual, what would you do with the time?', opts: [['clients', 'Actually focus on clients & sales'], ['errors', 'Stop the costly slip-ups'], ['stress', 'Take the pressure off the day'], ['grow', 'Grow without hiring']] },
     ];
     const ARCH = { 'data-entry': 'The Re-Keying Grind', 'follow-ups': 'The Follow-Up Treadmill', 'reports': 'The Copy-Paste Report Ritual', 'scheduling': 'The Scheduling Juggle', 'other': 'Death by a Thousand Small Tasks' };
-    const TOOLS_PHRASE = { one: 'mostly living in one tool', disconnected: 'spread across a few tools that don’t talk to each other', mess: 'scattered across four-plus tools that don’t talk to each other' };
-    const GOAL_PHRASE = { clients: 'free up real time for clients and sales', errors: 'stop the costly slip-ups', stress: 'take the pressure off the day', grow: 'grow without adding headcount' };
+    const TOOLS_PHRASE = { one: 'mostly living in one tool', disconnected: 'spread across a few tools that don\'t talk to each other', mess: 'scattered across four or more tools that don\'t talk to each other' };
+    const GOAL_PHRASE = { clients: 'focus on clients and sales', errors: 'stop the costly slip-ups', stress: 'take the pressure off the day', grow: 'grow without adding headcount' };
 
     // ---- Stage B ----
     const B_AREAS = [
-      { id: 'data-movement', label: 'Moving data between tools (re-keying, copy-paste)', frac: 0.70, service: 'connecting your systems so data stops getting re-typed' },
-      { id: 'recon', label: 'Reconciliation & follow-ups (invoices, chasing, reminders)', frac: 0.60, service: 'automating the follow-ups and reconciliation' },
-      { id: 'reporting', label: 'Reporting (assembling the same reports again and again)', frac: 0.55, service: 'auto-assembling your recurring reports' },
+      { id: 'data-movement', label: 'Moving data between tools (re-keying, copy-paste)', frac: 1, service: 'connecting your systems so data stops getting re-typed' },
+      { id: 'recon', label: 'Reconciliation & follow-ups (invoices, chasing, reminders)', frac: 1, service: 'automating the follow-ups and reconciliation' },
+      { id: 'reporting', label: 'Reporting (assembling the same reports again and again)', frac: 1, service: 'auto-assembling your recurring reports' },
     ];
     const shortLabel = (a) => a.label.replace(/ \(.*/, '');
     const CHECK_SVG = '<svg class="quiz-check" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><rect class="quiz-check-box" x="1.5" y="1.5" width="17" height="17" rx="4" /><path class="quiz-check-tick" d="M6 10.5l3 3 5-6" /></svg>';
@@ -129,25 +129,25 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
     function mailtoA() {
       const e = estA(); const arch = ARCH[S.a.where] || 'manual work';
       const subject = 'My automation quiz result: ' + arch;
-      const body = "Hi Caleb — here's what your quiz gave me:\n\n" +
+      const body = "Hi Caleb, here's what your quiz gave me:\n\n" +
         'Team: ' + (S.a.team || '') + '\nMost manual work: ' + (S.a.where || '') + '\nTools it touches: ' + (S.a.tools || '') +
-        '\nHow much of the week it swallows: ' + loadLabel(S.a.load) + '\nWhat the time back would buy: ' + (S.a.buy || '') +
+        '\nHow much of the week it swallows: ' + loadLabel(S.a.load) + '\nWhat the time would go to: ' + (S.a.buy || '') +
         '\n\nEstimate: ' + rngH(e.lowHrs, e.highHrs) + ' hrs/yr (' + rngC(e.lowCost, e.highCost) + ' in staff time) at $' + S.rate + '/hr.\n\nCan we talk about whether this is automatable?';
       return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
     function mailtoB() {
       const b = estB();
-      let body = "Hi Caleb — here's my deeper automation-quiz breakdown:\n\n";
+      let body = "Hi Caleb, here's my deeper automation-quiz breakdown:\n\n";
       b.rows.forEach((r) => { body += '• ' + shortLabel(r.area) + ': ' + rngH(r.loH, r.hiH) + ' hrs/yr (' + rngC(r.loC, r.hiC) + ')\n'; });
       body += '\nTotal: ' + rngH(b.loH, b.hiH) + ' hrs/yr (' + rngC(b.loC, b.hiC) + ') at $' + S.rate + '/hr.\n\nWant to talk it through?';
       return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('My back-office automation breakdown') + '&body=' + encodeURIComponent(body);
     }
 
-    // ---------- lead capture (Web3Forms — no backend) ----------
+    // ---------- lead capture (Web3Forms, no backend) ----------
     function leadForm(kind) {
       return '<form class="quiz-lead" data-kind="' + kind + '" novalidate>' +
         '<div class="quiz-lead-head">Want my take on this?</div>' +
-        '<div class="quiz-lead-sub">Drop your email and I’ll review your answers and send back an honest read on what’s actually worth automating first. No list, no spam.</div>' +
+        '<div class="quiz-lead-sub">Drop your email and I\'ll review your answers and send back a read on what\'s worth automating first. No list, no spam.</div>' +
         '<div class="quiz-lead-row"><input type="email" class="quiz-lead-email" name="email" placeholder="you@yourcompany.com" autocomplete="email" aria-label="Your email address" required />' +
         '<button type="submit" class="btn btn--primary quiz-lead-btn">Send my results →</button></div>' +
         '<div class="quiz-lead-msg" aria-live="polite"></div>' +
@@ -164,7 +164,7 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
       const breakdown = onB ? raw.rows.map((r) => shortLabel(r.area) + ': ' + rngH(r.loH, r.hiH) + ' hrs/yr (' + rngC(r.loC, r.hiC) + ')').join('\n') : '';
       const payload = {
         access_key: W3F_KEY,
-        subject: onB ? 'New quiz lead (deep dive) — ' + email : 'New quiz lead — ' + arch,
+        subject: onB ? 'New quiz lead (deep dive): ' + email : 'New quiz lead: ' + arch,
         from_name: 'Caleb Automates quiz',
         email: email,
         'Result type': onB ? 'Back-office diagnostic' : 'Quick read',
@@ -208,22 +208,22 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
     function renderAResult() {
       setProgress(false); backBtn.hidden = false;
       const e = estA(); const arch = ARCH[S.a.where] || 'Manual Work';
-      const read = 'That’s the time your team pours into ' + arch.toLowerCase() + ' — work that’s ' + (TOOLS_PHRASE[S.a.tools] || 'spread across your tools') +
-        '. It’s not a skills problem; it’s just work nobody’s automated yet. In my experience, the fix isn’t one big new system — it’s a handful of small, targeted automations that quietly kill the repetitive part. You said the time back would ' + (GOAL_PHRASE[S.a.buy] || 'help the business') + ' — that’s the kind of win worth going after first.';
+      const read = 'That\'s the time your team spends on ' + arch.toLowerCase() + ', work that\'s ' + (TOOLS_PHRASE[S.a.tools] || 'spread across your tools') +
+        '. This is work nobody has automated yet. The fix is usually a few small automations, one job at a time, not one big new system. You said you\'d use the time to ' + (GOAL_PHRASE[S.a.buy] || 'help the business') + ', and that\'s a good reason to start.';
       root.innerHTML =
         '<div class="quiz-result">' +
-        '<div class="quiz-arch title title--card">You’re running ' + esc(arch) + '.</div>' +
+        '<div class="quiz-arch title title--card">You\'re running ' + esc(arch) + '.</div>' +
         '<div class="quiz-metrics"><div class="quiz-metric"><div class="quiz-metric-num stat">' + rngH(e.lowHrs, e.highHrs) + '</div><div class="quiz-metric-label">hours a year</div></div>' +
         '<div class="quiz-metric"><div class="quiz-metric-num stat">' + rngC(e.lowCost, e.highCost) + '</div><div class="quiz-metric-label">in staff time, per year</div></div></div>' +
         '<div class="quiz-rate">at <input type="number" id="quiz-rate" inputmode="decimal" min="10" max="500" step="5" value="' + S.rate + '" class="quiz-rate-input" aria-label="Fully-loaded hourly cost" />/hr fully-loaded ' +
-        '<span class="quiz-rate-hint">(salary ÷ 2,000 + ~25–30% for overhead — or just estimate)</span></div>' +
-        '<p class="quiz-disclaimer">These numbers are your own — your answers, times a full working year, shown as a range. It’s a rough estimate to make the size of the problem visible, not an audit and not a promise. Whether these specific tasks are worth automating is exactly what the free call is for.</p>' +
+        '<span class="quiz-rate-hint">(salary ÷ 2,000 + about 25 to 30% for overhead, or just estimate)</span></div>' +
+        '<p class="quiz-disclaimer">These numbers come from your own answers, times a full working year, shown as a range. It\'s a rough estimate of the size of the problem. It isn\'t an audit or a promise. Whether these specific tasks are worth automating is exactly what the free call is for.</p>' +
         '<p class="quiz-read">' + read + '</p>' +
         '<div class="quiz-actions"><a class="btn btn--primary" href="' + BOOKING + '" target="_blank" rel="noopener">' + esc(BOOK_LABEL) + '</a></div>' +
         leadForm('quiz-a') +
         '<div class="quiz-deeper"><div class="quiz-deeper-head">Want a sharper number?</div>' +
         '<div class="quiz-deeper-sub">Two more minutes: break your back office down area-by-area for an itemized read.</div>' +
-        '<button class="btn btn--link quiz-deeper-link" id="quiz-go-b" type="button">Go deeper — the 2-minute diagnostic →</button></div>' +
+        '<button class="btn btn--link quiz-deeper-link" id="quiz-go-b" type="button">Go deeper: the 2-minute diagnostic →</button></div>' +
         '<div class="quiz-foot"><button class="quiz-restart" id="quiz-restart" type="button">↺ Start over</button>' +
         '<button class="quiz-share" id="quiz-share" type="button">↗ Share this</button></div>' +
         '<div class="quiz-xlink">Want to sanity-check one specific task instead? <a href="/#cost-calculator">Try the quick cost calculator →</a></div>' +
@@ -249,7 +249,7 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
       const b = estB();
       if (!b.rows.length) {
         root.innerHTML = '<div class="quiz-result"><div class="quiz-arch title title--card">Not much on the table here.</div>' +
-          '<p class="quiz-read">Based on what you told me, none of those areas is eating meaningful time right now — which is genuinely good news. If something else is the real drag, the quickest way to find it is a short call.</p>' +
+          '<p class="quiz-read">Based on what you told me, none of those areas is eating meaningful time right now, which is good news. If something else is the real drag, the quickest way to find it is a short call.</p>' +
           '<div class="quiz-actions"><a class="btn btn--primary" href="' + BOOKING + '" target="_blank" rel="noopener">' + esc(BOOK_LABEL) + '</a></div>' +
           '<div class="quiz-foot"><button class="quiz-restart" id="quiz-restart" type="button">↺ Start over</button></div></div>';
         return;
@@ -258,17 +258,17 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
       const rowsHtml = b.rows.map((r) => '<div class="quiz-brow"><div class="quiz-brow-label">' + esc(shortLabel(r.area)) + '</div>' +
         '<div class="quiz-brow-val">' + rngH(r.loH, r.hiH) + ' hrs/yr · ' + rngC(r.loC, r.hiC) + '</div></div>').join('');
       const svc = b.rows.map((r) => r.area.service);
-      const svcLine = svc.length === 1 ? 'the first move I’d look at is ' + svc[0] + '.' :
-        'the first move I’d look at is ' + svc[0] + ', then ' + svc.slice(1).join(', then ') + '.';
+      const svcLine = svc.length === 1 ? 'the first move I\'d look at is ' + svc[0] + '.' :
+        'the first move I\'d look at is ' + svc[0] + ', then ' + svc.slice(1).join(', then ') + '.';
       root.innerHTML =
         '<div class="quiz-result">' +
         '<div class="quiz-arch title title--card">Your back office, itemized.</div>' +
         '<div class="quiz-brows">' + rowsHtml + '</div>' +
-        '<div class="quiz-metrics"><div class="quiz-metric"><div class="quiz-metric-num stat">' + rngH(b.loH, b.hiH) + '</div><div class="quiz-metric-label">total hours a year</div></div>' +
+        '<div class="quiz-metrics"><div class="quiz-metric"><div class="quiz-metric-num stat">' + rngH(b.loH, b.hiH) + '</div><div class="quiz-metric-label">hours a year spent today</div></div>' +
         '<div class="quiz-metric"><div class="quiz-metric-num stat">' + rngC(b.loC, b.hiC) + '</div><div class="quiz-metric-label">in staff time, per year</div></div></div>' +
-        '<p class="quiz-read">Based on what you told me, your biggest time sink is <strong>' + esc(shortLabel(top.area)) + '</strong>, so ' + svcLine + ' That’s usually where automation shows up fastest — though what’s actually easiest to automate depends on the specifics, which is what the call is for.</p>' +
-        '<details class="quiz-math"><summary>Show the math</summary><div class="quiz-math-body">Each area = the weekly-hours band you picked × 48 working weeks × a recoverable fraction (the share a computer can realistically take over), shown as a range from the band. The fractions I use: data movement ~70%, follow-ups/reconciliation ~60%, reporting ~55%. These are honest planning assumptions, not a measurement of your business. Dollar figures use $' + S.rate + '/hr (set on the first result screen).</div></details>' +
-        '<p class="quiz-disclaimer">A planning estimate from your own answers — not an audit or a guarantee. What’s actually automatable (and worth it) is what the free call figures out.</p>' +
+        '<p class="quiz-read">Based on what you told me, your biggest time sink is <strong>' + esc(shortLabel(top.area)) + '</strong>, so ' + svcLine + ' That\'s a sensible place to look first. What can actually be automated depends on the specifics, which is what the call is for.</p>' +
+        '<details class="quiz-math"><summary>Show the math</summary><div class="quiz-math-body">Each area = the weekly-hours band you picked × 48 working weeks, shown as a range from the band. This is the time the work takes today, not a promise of how much a tool would take over. Dollar figures use $' + S.rate + '/hr (set on the first result screen).</div></details>' +
+        '<p class="quiz-disclaimer">A planning estimate from your own answers. It isn\'t an audit or a guarantee. The free call finds out what\'s worth automating.</p>' +
         '<div class="quiz-actions"><a class="btn btn--primary" href="' + BOOKING + '" target="_blank" rel="noopener">' + esc(BOOK_LABEL) + '</a></div>' +
         leadForm('quiz-b') +
         '<div class="quiz-foot"><button class="quiz-restart" id="quiz-restart" type="button">↺ Start over</button>' +
@@ -293,9 +293,9 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
         const onB = S.phase === 'Bresult';
         const raw = onB ? estB() : estA();
         const lowHrs = onB ? raw.loH : raw.lowHrs, highHrs = onB ? raw.hiH : raw.highHrs;
-        const txt = 'I just found my team could get back roughly ' + rngH(lowHrs, highHrs) + ' hours a year on manual work — what’s yours? ' + location.origin + location.pathname;
+        const txt = 'I just worked out my team spends ' + rngH(lowHrs, highHrs) + ' hours a year on manual work. What\'s yours? ' + location.origin + location.pathname;
         if (navigator.share) { navigator.share({ text: txt }).catch(() => {}); }
-        else if (navigator.clipboard) { navigator.clipboard.writeText(txt); statusEl.textContent = 'Copied — paste it anywhere.'; t.textContent = '✓ Copied'; }
+        else if (navigator.clipboard) { navigator.clipboard.writeText(txt); statusEl.textContent = 'Copied. Paste it anywhere.'; t.textContent = '✓ Copied'; }
         return;
       }
     });
@@ -312,11 +312,11 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
       if (form.querySelector('.quiz-lead-bot').checked) return;
       const emailEl = form.querySelector('.quiz-lead-email'); const msg = form.querySelector('.quiz-lead-msg');
       const email = (emailEl.value || '').trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'That doesn’t look quite right — mind checking the email?'; msg.className = 'quiz-lead-msg err'; emailEl.focus(); return; }
-      const btn = form.querySelector('.quiz-lead-btn'); btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = ''; msg.className = 'quiz-lead-msg';
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'That doesn\'t look quite right. Mind checking the email?'; msg.className = 'quiz-lead-msg err'; emailEl.focus(); return; }
+      const btn = form.querySelector('.quiz-lead-btn'); btn.disabled = true; btn.textContent = 'Sending...'; msg.textContent = ''; msg.className = 'quiz-lead-msg';
       submitLead(email, form.getAttribute('data-kind')).then((ok) => {
-        if (ok) { form.innerHTML = '<div class="quiz-lead-done">✓ Got it — I’ll take a look and be in touch soon. Want to skip ahead? <a href="' + BOOKING + '" target="_blank" rel="noopener">Book a call</a>.</div>'; statusEl.textContent = 'Sent — Caleb will be in touch.'; }
-        else { btn.disabled = false; btn.textContent = 'Send my results →'; msg.textContent = 'That didn’t go through — try again, or email ' + CONTACT_EMAIL + '.'; msg.className = 'quiz-lead-msg err'; }
+        if (ok) { form.innerHTML = '<div class="quiz-lead-done">✓ Got it. I\'ll take a look and be in touch soon. Want to skip ahead? <a href="' + BOOKING + '" target="_blank" rel="noopener">Book a call</a>.</div>'; statusEl.textContent = 'Sent. Caleb will be in touch.'; }
+        else { btn.disabled = false; btn.textContent = 'Send my results →'; msg.textContent = 'That didn\'t go through. Try again, or email ' + CONTACT_EMAIL + '.'; msg.className = 'quiz-lead-msg err'; }
       });
     });
     backBtn.addEventListener('click', () => {
@@ -334,7 +334,7 @@ import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
 
 <style is:global>
   /* Global (not scoped): the quiz DOM is injected client-side via innerHTML, so those
-     elements never carry Astro's scoping attribute — scoped rules would not match them.
+     elements never carry Astro's scoping attribute, so scoped rules would not match them.
      All selectors below are unique to this component (#automation-quiz / .quiz-*). */
   #automation-quiz { padding: var(--section-y) 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

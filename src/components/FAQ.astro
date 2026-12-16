@@ -1,37 +1,36 @@
 ---
 // FAQ — kills the top objections of a skeptical first-time buyer (2026-07-03, from the
 // conversion-copy workflow, honesty-reviewed). Native <details> accordion — no JS. The
-// Updated 2026-09-30: the old "why be my first client" answer was inaccurate (Caleb has done paid
-// independent consulting, 2022–23). Answers may contain simple HTML (links) — rendered via set:html.
-// Pricing stays number-free ("fixed price, scoped on the call") per Caleb's default.
+// 2026-12-16: removed the 5-hours guarantee and the 'unattended' claim; answers may
+// contain simple HTML (links), rendered via set:html. Pricing stays number-free.
 const faqs = [
   {
-    q: 'I’m an advisor, broker, or CPA. Can I refer clients to you?',
-    a: 'Please do. I work alongside the advisors a business owner already trusts, and I stay in my lane — systems and software, never financial, legal, or tax advice. <a href="/advisors/">Here’s how a referral works.</a>',
-  },
-  {
     q: 'Have you actually done this before?',
-    a: 'Yes. I’ve spent nine years building production software in healthcare and fintech, consulted independently on a government health-data project, and today I build and run automations and software for local organizations — from a church’s weekly content pipeline to a contractor’s lead-capturing website (<a href="/portfolio/">see the work</a>). You talk directly to the person who built all of it, not an account manager or a junior dev handed your project. And the first call comes with a simple guarantee: I’ll find you at least 5 hours a week back, or tell you straight there’s nothing here worth building.',
+    a: 'Nine years of production software in healthcare and fintech, plus independent government health-data work. As a volunteer, I built a content pipeline and a scheduling system my church uses every week (<a href="/portfolio/">see the work</a>).',
   },
   {
-    q: 'My business is small and I’m not techy. Is this even for me?',
-    a: 'This is built for that. If you can describe the annoying task you keep doing by hand, that’s all you need to bring. I handle the technical side and explain everything in plain language — no jargon test to pass.',
+    q: 'My organization is small and I\'m not techy. Is this for me?',
+    a: 'Yes. Describe the job that keeps waiting on someone. I handle the technical side and explain it in plain words.',
   },
   {
-    q: 'Will I need to babysit this thing once it’s running?',
-    a: 'No — that’s the point. My clearest example so far is a content pipeline I built as a volunteer for my church, running unattended since early 2026 at about an hour of my time a month. That’s the same “set it up right, then leave it alone” outcome I aim for with paid work.',
+    q: 'Will my staff need to babysit it?',
+    a: 'Not if I keep it running. Small systems still have odd weeks; with the monthly service, fixing what breaks is my job. Anything that needs a decision comes to you.',
   },
   {
     q: 'What if it breaks, or you disappear?',
-    a: 'If something breaks, you call me and I fix it — that’s part of the deal. I also build things to hand off: clear docs, no secret black box. If you ever wanted to walk away from me, you could.',
+    a: 'With the monthly service, fixes are included. Without it, I quote the fix first. The accounts and code are yours, with notes on how it works, so you can always walk away.',
   },
   {
     q: 'How much does it cost?',
-    a: 'I don’t quote a price until I understand what you actually need. We start with a free 20-minute call, and if it makes sense to move forward, you get a fixed price for the defined scope before any work starts — no open-ended hourly bill, no surprises.',
+    a: 'The first call is free. If we go ahead, you get a fixed price in writing before any work starts. The first project is discounted. Keeping it running is a monthly fee, also in writing.',
   },
   {
-    q: 'How long does it take?',
-    a: 'Depends on scope, but most of these run days to a couple weeks, not months. The call is where we nail down the real timeline for your case.',
+    q: 'Can we work as partners instead of paying a fee?',
+    a: 'For a trade or service business with more work than the office can handle, yes. <a href="/partners/">How a partnership works.</a>',
+  },
+  {
+    q: 'I\'m an advisor, broker or CPA. Can I refer clients?',
+    a: 'Please do. I handle systems and software only, never financial, legal or tax advice. <a href="/advisors/">How a referral works.</a>',
   },
 ];
 ---
@@ -40,7 +39,7 @@ const faqs = [
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">Questions</div>
-      <h2 class="title title--section">The honest answers</h2>
+      <h2 class="title title--section">Questions people ask first</h2>
     </div>
     <div class="faq-list">
       {faqs.map((f) => (

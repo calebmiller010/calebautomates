@@ -1,15 +1,13 @@
 ---
-// "The First Automation" — a low-risk ENTRY offer that makes a stranger's first "yes" easy
-// (2026-07-03, conversion-copy workflow, honesty-reviewed). Pricing stays number-free per
-// Caleb's default ("fixed price, agreed up front") — no invented number. Process's four steps
-// were folded in here as "How it goes" (2026-09-30 redesign).
+// "Start here" (2026-12-16): the entry step is a discounted first paid project, then an
+// optional done-for-you monthly service. Number-free: no prices on the site yet.
 import { BOOKING_URL, CONTACT_MAILTO, CTA_PRIMARY, CTA_EMAIL } from '../lib/links';
-
 const steps = [
-  { title: 'You describe the pain', desc: 'Tell me what you\'re doing manually and how often. A short conversation — no tech jargon required. I ask the questions.' },
-  { title: 'I scope the solution', desc: 'I map the automation, estimate build time, and give you a clear scope and price before anything is built. No surprises.' },
-  { title: 'I build and test it', desc: 'I test against real data and walk you through it before handoff.' },
-  { title: 'It runs. You forget it exists.', desc: 'That\'s the goal. The system works in the background. I\'m available if something ever needs adjusting.' },
+  { title: 'We talk for 20 minutes', desc: 'Free, and no tech words needed.' },
+  { title: 'I watch the job being done', desc: 'About an hour. You get a one-page list of the steps.' },
+  { title: 'You get a fixed price', desc: 'In writing before work starts. The first project is discounted.' },
+  { title: 'I build it with a way back', desc: 'Tested on your real data. The old way stays until it works.' },
+  { title: 'I keep it running', desc: 'A monthly fee. After a short handoff, I fix what breaks and bring you only the decisions.' },
 ];
 ---
 
@@ -17,15 +15,9 @@ const steps = [
   <div class="container">
     <div class="fa-card">
       <div class="eyebrow fa-eyebrow">Start here</div>
-      <h2 class="title title--card fa-title">The First Automation</h2>
-      <p class="fa-lead">Not ready for a full project? Start smaller. We use the free call to find one manual, repetitive task worth automating — then I build just that, for a fixed price agreed up front before any work starts. If it doesn’t work out, that’s on me to fix, not you to absorb.</p>
-      <ul class="fa-list" role="list">
-        <li><span class="fa-check" aria-hidden="true">✓</span> One working automation, live in your systems — not a platform, not “phase one.”</li>
-        <li><span class="fa-check" aria-hidden="true">✓</span> Scope written down and agreed before I start, so “done” is defined up front.</li>
-        <li><span class="fa-check" aria-hidden="true">✓</span> Me, directly, the whole way — I scope it, build it, and hand it off with a short doc.</li>
-      </ul>
+      <h2 class="title title--card fa-title">One job first</h2>
+      <p class="fa-lead">One job, not a big project. You own what I build.</p>
 
-      <h3 class="title title--small fa-how">How it goes</h3>
       <ol class="fa-steps" role="list">
         {steps.map((s, i) => (
           <li class="fa-step">
@@ -37,8 +29,6 @@ const steps = [
           </li>
         ))}
       </ol>
-
-      <p class="fa-terms">Most automations are built and running within a week. No long-term contracts — you pay for the system, not a retainer.</p>
 
       <div class="btn-row">
         <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -60,14 +50,9 @@ const steps = [
   .fa-eyebrow { color: var(--color-primary); }
   .fa-title { margin: 0 0 var(--space-3); }
   .fa-lead { font-size: var(--text-base); color: var(--color-text-muted); margin: 0 0 var(--space-5); max-width: 58ch; }
-  .fa-list { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
-  .fa-list li { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-text); }
-  .fa-check { color: var(--color-primary); font-weight: 700; flex-shrink: 0; }
-  .fa-how { margin: 0 0 var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
   .fa-steps { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
   .fa-step { display: grid; grid-template-columns: 1.75rem 1fr; gap: var(--space-3); align-items: baseline; }
   .fa-step-num { font-size: var(--text-lg); color: var(--color-primary); }
   .fa-step-title { font-size: var(--text-base); font-weight: 600; color: var(--color-text); }
   .fa-step-desc { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-1) 0 0; max-width: 54ch; }
-  .fa-terms { font-size: var(--text-sm); color: var(--color-text); font-weight: 500; margin: 0 0 var(--space-6); max-width: 54ch; }
 </style>
