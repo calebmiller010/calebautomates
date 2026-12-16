@@ -8,8 +8,8 @@ interface Props {
   description?: string;
 }
 const {
-  title = 'Caleb Automates — Automation & Systems Consulting, Kansas City',
-  description = 'Automation and systems consulting for small businesses. I help businesses optimize and scale with systems that run on their own. Based in Kansas City.',
+  title = 'Caleb Automates | Office work, built and kept running, Kansas City',
+  description = 'I take over the dull, repeating office work in owner-run organizations of about 5 to 50 people and keep it running, so your staff stop doing it by hand and stop fixing it. You approve what needs a decision, and the accounts and code stay yours. Kansas City.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
@@ -40,11 +40,11 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       name: 'Caleb Automates',
-      description: 'Automation and systems consulting for small businesses: automating repetitive work, connecting tools, and building systems that run on their own.',
+      description: 'Office work, built and kept running, for owner-run organizations in Kansas City and remote.',
       url: 'https://calebautomates.com',
       email: 'caleb@calebautomates.com',
       areaServed: 'United States',
-      founder: { '@type': 'Person', name: 'Caleb', jobTitle: 'Automation & Systems Consultant' },
+      founder: { '@type': 'Person', name: 'Caleb', jobTitle: 'Software engineer' },
       knowsAbout: ['Business process automation', 'AI automation', 'Systems integration', 'Document pipelines'],
     })} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

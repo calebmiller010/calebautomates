@@ -12,7 +12,7 @@ const { entry } = Astro.props;
 const { Content } = await entry.render();
 ---
 
-<Base title={`${entry.data.title} — Caleb Automates`} description={entry.data.description}>
+<Base title={`${entry.data.title} | Caleb Automates`} description={entry.data.description}>
   <article id="post-detail">
     <div class="container">
       <a class="back-link" href="/blog/">← All articles</a>
@@ -35,8 +35,8 @@ const { Content } = await entry.render();
 
       <div class="post-cta">
         <div>
-          <div class="title title--small">Want a second pair of eyes on your busywork?</div>
-          <div class="post-cta-sub">A free 20-minute call — I'll find at least 5 hours a week your team could get back, or tell you straight there's nothing here. No pitch.</div>
+          <div class="title title--small">Does a job in your office wait on someone?</div>
+          <div class="post-cta-sub">A free 20-minute call. If there's nothing worth building, I'll say so. No pitch.</div>
         </div>
         <div class="btn-row">
           <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener">

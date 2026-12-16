@@ -12,7 +12,7 @@ const { entry } = Astro.props;
 const { Content } = await entry.render();
 ---
 
-<Base title={`${entry.data.title} — Caleb Automates`} description={entry.data.summary}>
+<Base title={`${entry.data.title} | Caleb Automates`} description={entry.data.summary}>
   <article id="case-detail">
     <div class="container">
       <a class="back-link" href="/portfolio/">← All case studies</a>
@@ -48,8 +48,8 @@ const { Content } = await entry.render();
 
       <div class="case-detail-cta">
         <div>
-          <div class="title title--small">Have a routine like this eating your team's time?</div>
-          <div class="case-cta-sub">Book a 20-minute call — I'll find at least 5 hours a week back or tell you straight there's nothing here.</div>
+          <div class="title title--small">Does a job in your office wait on someone?</div>
+          <div class="case-cta-sub">Book a 20-minute call. If there's nothing worth building, I'll say so.</div>
         </div>
         <div class="btn-row">
           <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener">

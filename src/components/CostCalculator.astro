@@ -8,20 +8,20 @@
 import { BOOKING_URL, EMAIL, CTA_PRIMARY } from '../lib/links';
 
 const pains = [
-  'Copying data between apps by hand every day',
-  'Sending the same follow-up emails manually each week',
-  'Generating the same reports from the same spreadsheets',
-  'Manually routing inbound leads or requests to the right person',
-  'Chasing down documents, signatures, or status updates',
+  'Emailing a file to the one person who can post it',
+  'Asking someone to fix a page or a label on the website',
+  'Building the schedule by hand every week',
+  'Typing the same details into two places',
+  'Checking in to ask whether something is done yet',
 ];
 ---
 
 <section id="cost-calculator">
   <div class="container">
     <div class="section-head calc-header">
-      <div class="eyebrow">What it costs</div>
+      <div class="eyebrow">Your numbers</div>
       <h2 class="title title--section">What the manual way costs</h2>
-      <p class="lede">Rough math, not a quote — but it’s usually the number that gets ignored until someone writes it down. Plug in one task your team repeats by hand.</p>
+      <p class="lede">Rough math, not a quote. Plug in one task your team repeats by hand.</p>
     </div>
 
     <div class="calc-familiar">
@@ -48,7 +48,7 @@ const pains = [
         <label class="calc-field">
           <span class="calc-label">Fully-loaded hourly cost</span>
           <input type="number" id="calc-rate" min="10" max="500" step="5" value="35" />
-          <span class="calc-hint">Salary ÷ 2,000, plus ~25–30% for benefits/overhead is a common rule of thumb — or just estimate.</span>
+          <span class="calc-hint">A common rule of thumb: salary ÷ 2,000, plus about 25 to 30 percent for benefits and overhead. Or just estimate.</span>
         </label>
       </div>
 
@@ -65,10 +65,10 @@ const pains = [
           </div>
         </div>
         <p class="calc-weeks" id="calc-weeks"></p>
-        <p class="calc-disclaimer">This is a simple time-cost estimate you're providing — not an audit, and not a guarantee of savings. It's meant to make the cost visible, nothing more.</p>
+        <p class="calc-disclaimer">This is a simple time-cost estimate from your own numbers. It is not an audit, and not a guarantee of savings. It's meant to make the cost visible, nothing more.</p>
       </div>
 
-      <p class="calc-pivot">That's the kind of task that's usually worth automating first — repetitive, rule-based, done by hand mostly because nobody's gotten around to it. I can't promise this exact task is automatable without seeing it, but it's worth 20 minutes to find out for sure.</p>
+      <p class="calc-pivot">That's the kind of task that's often worth fixing first: repeated, rule-based, and done by hand mostly because nobody has gotten around to it. I can't promise this exact task is automatable without seeing it, but it's worth 20 minutes to find out for sure.</p>
 
       <div class="btn-row calc-actions">
         <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -102,11 +102,11 @@ const pains = [
       hoursOut.textContent = annualHours.toLocaleString();
       costOut.textContent = '$' + annualCost.toLocaleString();
       weeksOut.textContent = annualHours >= 40
-        ? "That's roughly " + Math.round(annualHours / 40) + " full 40-hour work-weeks on a task a script could run unattended."
+        ? "That's roughly " + Math.round(annualHours / 40) + " full 40-hour work-weeks on one repeated task."
         : '';
       const subject = 'A manual task costing us ~$' + annualCost.toLocaleString() + '/yr';
       const body =
-        "Hi Caleb — here's what I plugged into the calculator on your site:\n\n" +
+        "Hi Caleb, here's what I plugged into the calculator on your site:\n\n" +
         'Task: ' + name + '\nHours/week per person: ' + hpw + '\nPeople doing it: ' + ppl +
         '\nEstimated hourly cost: $' + rt + '\n\nEstimated annual cost: ~$' + annualCost.toLocaleString() +
         ' (' + annualHours.toLocaleString() + ' hours)\n\nWant to talk about whether this is automatable?';

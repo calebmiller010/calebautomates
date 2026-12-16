@@ -4,16 +4,16 @@
 // ("let people manage their own list so you never touch a spreadsheet"). Generalized + show-safe.
 // Compact horizontal flow (wraps on mobile). Pure CSS, no JS.
 const steps = [
-  { label: 'Someone submits the form', biz: 'your inbound interest', desc: 'Name, email, and what they want to hear about — a public form, no login.' },
-  { label: 'Matched or created', biz: 'no manual list edits', desc: 'The system finds their record by token or makes a new one. Nobody edits a list by hand.' },
-  { label: 'Saved & secured', biz: 'your data updates itself', desc: 'The record is written and issued a private access token — the source of truth stays current on its own.' },
-  { label: 'The right email goes out', biz: 'your people stay in control', desc: 'A welcome for new folks, or a passwordless magic-link to manage their own preferences.' },
+  { label: 'Someone submits the form', biz: 'sign-up', desc: 'Name, email, and what they want to hear about, on a public form with no login.' },
+  { label: 'Matched or created', biz: 'record found or made', desc: 'The system finds their record by token or makes a new one.' },
+  { label: 'Saved & secured', biz: 'record saved', desc: 'The record is written and issued a private access token for the member\'s own link.' },
+  { label: 'The right email goes out', biz: 'email sent', desc: 'A passwordless magic-link to manage their own preferences.' },
 ];
 ---
 
 <div class="micro">
   <div class="micro-intro">
-    <strong>One workflow, up close.</strong> That system is ~12 automated workflows chained together. Here’s a single, very ordinary one — how people subscribe and manage themselves — so you can see the shape at the level you’d actually hire for.
+    <strong>One workflow, up close.</strong> That system is several workflows chained together. Here is a single, ordinary one: how people subscribe and manage their own preferences.
   </div>
   <ol class="micro-flow" role="list">
     {steps.map((s, i) => (
@@ -26,7 +26,7 @@ const steps = [
       </li>
     ))}
   </ol>
-  <div class="micro-caption">Nobody maintains a mailing list by hand — the audience manages itself. That’s one of a dozen such workflows behind the system above.</div>
+  <div class="micro-caption">Members manage their own preferences, so the list isn't kept by hand.</div>
 </div>
 
 <style>

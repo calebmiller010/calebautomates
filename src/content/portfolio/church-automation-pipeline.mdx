@@ -1,54 +1,44 @@
 ---
-title: The weekly grind that ran itself out of a job
-client: Volunteer project · 200+ member church (Kansas City)
-summary: A recurring twice-weekly production routine — recordings into formatted outlines, two websites updated, videos organized, announcements assembled and sent — rebuilt to run entirely on its own. Zero manual hours per week, in production since early 2026.
+title: A weekly church job, handed to a pipeline
+client: Volunteer project · a Kansas City church
+summary: A pipeline I built as a volunteer for my church. Each service recording becomes a cleaned-up transcript and a formatted Word document, the website is updated, and members manage their own notifications. It still needs me some weeks, and I say so.
 order: 1
 featured: true
 metrics:
-  - { value: "0 hrs", label: "Manual work per week" }
-  - { value: "40+", label: "Subscribers in week 1" }
-  - { value: "~1 hr", label: "Monthly maintenance" }
-tags: ["Document pipeline", "AI formatting", "Automated distribution", "Runs unattended"]
+  - { value: "Early 2026", label: "In use since" }
+  - { value: "Self-serve", label: "Members manage their own notifications" }
+tags: ["Document pipeline", "AI formatting", "Automated distribution"]
 published: true
 ---
 import AutomationPipeline from '../../components/AutomationPipeline.astro';
 import MicroAutomation from '../../components/MicroAutomation.astro';
 
-A 200+ member church was burning staff hours every week on the same routine: turning each
-service's recording into a formatted outline document, updating two websites, organizing
-videos, assembling announcements, and getting it all in front of the congregation. Twice a
-week, every week — and when the one person who knew the process was busy, things slipped.
-
-I built a system that does the whole routine on its own.
+My church records its services, and each one has to become a written document, a website post
+and a notice to the people who want it. I built a pipeline for that as a volunteer.
 
 <AutomationPipeline />
 
-## Now, when a service ends, everything just happens
+## What happens when a recording is uploaded
 
-1. **The recording becomes a polished outline document automatically** — formatted the way the
-   church likes it, scripture quotes corrected to the exact translation they use — and lands in
-   the staff's inboxes the same afternoon. Nobody types a word.
-2. **Both websites update themselves** — each new message posted with cleaned-up, consistent
-   titles, and every video gets chapter markers and a searchable description within hours of
-   going live. No one logs in to do it.
-3. **Announcements assemble themselves into a ready-to-send bulletin** — a staff member reviews
-   it and clicks one button. The system handles the sending, and members manage their own
-   subscriptions through a simple portal.
+1. **It becomes a transcript.** The upload starts the run, and the audio is transcribed.
+2. **AI cleans it up, and a document is built.** A pass fixes readability and formatting, and the
+   pipeline builds a formatted Word document from a template and emails it to a set list of people.
+3. **The website follows.** Workflows post the service to the church website and add chapter
+   markers for the video.
+4. **Members manage their own notifications.** They choose which services they hear about on a
+   small site, with no login to remember.
 
-The one place a human still touches the process is the one place a human *should*: nothing goes
-out to the congregation without a person approving it. Everything else runs unattended.
+## Where it stands
 
-## The result
-
-What previously consumed hours of staff time each week now runs entirely on its own. It's been
-in production since early 2026 and hasn't missed a service. It checks itself — I look at it
-about once a month. The staff stopped thinking about it, which was the whole point.
+It has been in use since early 2026. It isn't hands-off. Some weeks a run needs a nudge from me,
+or a file doesn't convert and I fix it by hand. That is the normal state of most small systems:
+they take the routine work, and someone still has to be reachable when something odd happens.
+Here, that's me.
 
 <MicroAutomation />
 
-## Built for an organization like yours
+## What it means for an organization like yours
 
-This wasn't built for a tech company. It was built for a small organization with no IT
-department, no engineers, and no patience for tools that need babysitting — exactly the
-situation most small businesses are in. If a volunteer project I built runs this reliably,
-imagine what I'd build when it's your livelihood on the line and we're aligned on outcomes.
+This was built for a small volunteer-run organization. If your office
+runs a weekly job like this across email, Word and a website, the same approach applies: one job,
+one tool, a way back if it goes wrong, and someone to call.

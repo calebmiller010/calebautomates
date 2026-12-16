@@ -1,7 +1,9 @@
 ---
+// Home-page proof (2026-12-16): the church content pipeline, described only as far as
+// the church repo supports it. No metrics until a time-saved figure is measured. The newer
+// church work (ops site, cutover) stays off until the church agrees to be described.
 const more = [
   { href: '/portfolio/volunteer-scheduling-system/', label: 'Volunteer scheduling system' },
-  { href: '/portfolio/contractor-website-lead-capture/', label: 'Contractor website' },
   { href: '/portfolio/fintech-integration-platform/', label: 'Fintech integration platform' },
 ];
 ---
@@ -10,34 +12,18 @@ const more = [
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">Proof of work</div>
-      <h2 class="title title--section">One system, running unattended since early 2026</h2>
+      <h2 class="title title--section">A weekly church job, handed to a pipeline</h2>
     </div>
 
     <div class="case-card">
-      <p class="case-lead">A 200+ member church was burning staff hours every week on the same routine: turning each service's recording into a formatted outline document, updating two websites, organizing videos, assembling announcements, and getting it all in front of the congregation. Twice a week, every week — and when the one person who knew the process was busy, things slipped. I built a system that does the whole routine on its own.</p>
-
-      <div class="case-stats">
-        <div class="case-metric">
-          <div class="stat">0 hrs</div>
-          <div class="case-metric-label">Manual work per week</div>
-        </div>
-        <div class="case-metric">
-          <div class="stat">40+</div>
-          <div class="case-metric-label">Subscribers in week 1</div>
-        </div>
-        <div class="case-metric">
-          <div class="stat">~1 hr</div>
-          <div class="case-metric-label">Monthly maintenance</div>
-        </div>
-      </div>
+      <p class="case-lead">As a volunteer, I built a pipeline for my church. When a service recording is uploaded, it is transcribed, cleaned up, and turned into a formatted Word document that is emailed to the people who need it. Members choose which service notifications they get and manage that themselves on a small site.</p>
 
       <div class="case-result">
-        <div class="eyebrow">The result</div>
-        <p>What previously consumed hours of staff time each week now runs entirely on its own. It's been in production since early 2026 and hasn't missed a service. It checks itself — I look at it about once a month. The staff stopped thinking about it, which was the whole point.</p>
-        <p>The one place a human still touches the process is the one place a human should: nothing goes out to the congregation without a person approving it. Everything else runs unattended.</p>
+        <div class="eyebrow">Where it stands</div>
+        <p>It has been in use since early 2026. It isn't hands-off: some weeks a run still needs a nudge from me, or a file doesn't convert and I fix it. Small systems save the routine work, and someone still has to be reachable when something odd happens. Here, that's me.</p>
       </div>
 
-      <a class="btn btn--link" href="/portfolio/church-automation-pipeline/">Read the full case study — with the system diagram &rarr;</a>
+      <a class="btn btn--link" href="/portfolio/church-automation-pipeline/">Read the full case study, with the system diagram &rarr;</a>
     </div>
 
     <p class="case-more">
@@ -62,7 +48,7 @@ const more = [
     border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);
   }
   .case-metric-label { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-2); }
-  .case-result { max-width: 60ch; margin-bottom: var(--space-4); }
+  .case-result { max-width: 60ch; margin-top: var(--space-6); margin-bottom: var(--space-4); }
   .case-result p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
   .case-result p + p { margin-top: var(--space-3); }
   .case-more { margin-top: var(--space-6); font-size: var(--text-sm); line-height: 1.5; color: var(--color-text-muted); max-width: 52rem; }

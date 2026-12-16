@@ -1,0 +1,220 @@
+---
+// "Partnerships" (2026-12-16). For owner-run trade and service
+// businesses. Honesty: no partnership exists yet, so no results are claimed; terms are written as
+// what gets settled in writing, not as legal or tax advice. He builds and maintains the systems;
+// the partner's people run the calls and the jobs. Consent rule for texts/automated calls (hard line 1).
+// Capacity line names no employer and does not imply full-time availability.
+import Base from '../layouts/Base.astro';
+import { BOOKING_URL, mailto } from '../lib/links';
+
+const MAILTO = mailto(
+  'Partnership',
+  "Hi Caleb, I run a business that might fit a partnership.\n\n(What the business does, roughly how many people, and what keeps the office behind)\n\n"
+);
+
+const covers = [
+  { t: 'Calls and requests', d: 'Calls, forms and messages land in one place, with a record of who asked for what and when.' },
+  { t: 'Quotes and follow-up', d: 'Quotes go out from a template you control, and follow-ups go out on a schedule instead of depending on someone\'s memory.' },
+  { t: 'The schedule', d: 'One schedule your crew and your office can both see, instead of a notebook, a whiteboard and a group text.' },
+  { t: 'The back office', d: 'Invoices, paperwork and the details that get typed into two places today.' },
+];
+
+const terms = [
+  { t: 'How I am paid', d: 'A share of growth, equity, a fee, or a mix. Equity, if any, is earned over time against milestones we agree on.' },
+  { t: 'How growth is measured', d: 'Against a baseline we write down in the first month, from numbers you share with me.' },
+  { t: 'Who owns what', d: 'Your accounts and your customer data stay yours. Who owns the code, and how it is handed over, is spelled out.' },
+  { t: 'How either of us leaves', d: 'Either side can end it early on terms set at the start, including what happens to any share.' },
+];
+
+const steps = [
+  { t: 'We talk', d: 'A conversation about your business, where the office falls behind, and whether a partnership makes sense at all.' },
+  { t: 'One first project, for a fixed fee', d: 'Thirty to sixty days on one system your business needs, with no equity involved. We both find out how we work together.' },
+  { t: 'Then the agreement, in writing', d: 'Only if we both want to continue. A lawyer drafts it before any further work starts.' },
+];
+---
+
+<Base
+  title="Partnerships | Caleb Automates"
+  description="For owner-run trade and service businesses: you run the trade and the customers, I build and look after the systems behind them, and part of my pay depends on the business growing."
+>
+  <section id="pt-hero">
+    <div class="container">
+      <div class="eyebrow">Partnerships</div>
+      <h1 class="title title--section pt-h1">You bring the trade and the customers. I build the systems behind them, and part of my pay depends on the business growing.</h1>
+      <p class="lede pt-lede">
+        This is for owner-run trade and service businesses with more work than the office can keep up
+        with. You run the trade and the jobs. I build and look after the systems behind them: how calls
+        and requests are captured, how quotes go out and get followed up, how the schedule is kept, and
+        the back office.
+      </p>
+      <div class="btn-row pt-actions">
+        <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener">
+          Book a conversation
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+        </a>
+        <a class="btn btn--link" href={MAILTO}>or email me &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-rule">
+    <div class="container">
+      <h2 class="title title--card pt-head">What a partnership covers</h2>
+      <dl class="pt-defs">
+        {covers.map((h) => (
+          <div class="pt-def">
+            <dt>{h.t}</dt>
+            <dd>{h.d}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="pt-note">Your people still answer the phone and run the jobs. I don't staff your business. Any texts or automated calls go only to people who contacted you first and agreed to hear back that way. Never to bought or cold lists, and anyone can opt out at any time.</p>
+    </div>
+  </section>
+
+  <section class="pt-rule">
+    <div class="container">
+      <h2 class="title title--card pt-head">How it starts</h2>
+      <ol class="pt-steps" role="list">
+        {steps.map((s, i) => (
+          <li class="pt-step">
+            <span class="pt-num stat" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="pt-step-t">{s.t}</h3>
+              <p class="pt-step-d">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pt-rule">
+    <div class="container">
+      <h2 class="title title--card pt-head">What we put in writing first</h2>
+      <dl class="pt-defs">
+        {terms.map((h) => (
+          <div class="pt-def">
+            <dt>{h.t}</dt>
+            <dd>{h.d}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="pt-note">These are the questions we settle with a lawyer and an accountant. Nothing on this page is legal or tax advice.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container pt-two">
+      <div>
+        <div class="eyebrow">Fit</div>
+        <h2 class="title title--card pt-h2">Who this is for, and who it isn't</h2>
+      </div>
+      <div class="pt-prose">
+        <p>
+          It fits an owner who is on every call, has more demand than the office can handle, and wants one
+          builder looking after the business's systems for the long run, rather than a vendor.
+        </p>
+        <p>
+          It doesn't fit if you want a fixed bill and a clean exit; a <a href="/#first-automation">fixed-price
+          project</a> suits that better. It also doesn't fit if you would rather not share the numbers we
+          need to measure growth.
+        </p>
+        <p>
+          I take on one partnership at a time. My background: nine years building production software and,
+          as a volunteer, systems for my church that people use every week. <a href="/portfolio/">See the work</a> or
+          <a href="/#about">read more about me</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="pt-cta">
+        <div>
+          <h2 class="title title--card">Start with a conversation.</h2>
+          <p class="pt-cta-d">No pitch. Tell me about the business and where the office falls behind, and we'll both know quickly whether this fits.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={BOOKING_URL} target="_blank" rel="noopener">
+            Book a conversation
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+          </a>
+          <a class="btn btn--link" href={MAILTO}>or email me &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  #pt-hero { padding-bottom: var(--section-y-tight); border-bottom: 1px solid var(--color-border); }
+  .pt-h1 { max-width: 24ch; margin-bottom: var(--space-4); }
+  .pt-lede { max-width: 58ch; }
+  .pt-actions { margin-top: var(--space-8); }
+
+  /* "Who you'd be introducing": three plain facts, ruled, no cards */
+  .pt-who { border-bottom: 1px solid var(--color-border); }
+  .pt-who .eyebrow { margin-bottom: var(--space-5); }
+  .pt-facts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+  .pt-facts li {
+    max-width: none;
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--color-text);
+    font-size: var(--text-base);
+    line-height: 1.45;
+    color: var(--color-text);
+  }
+
+  .pt-two {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+  .pt-h2 { max-width: 22ch; }
+  .pt-prose p { color: var(--color-text-muted); max-width: 60ch; }
+  .pt-prose p + p { margin-top: var(--space-4); }
+  .pt-prose a { color: var(--color-primary); }
+
+  .pt-rule { border-top: 1px solid var(--color-border); }
+  .pt-head { margin-bottom: var(--space-8); }
+
+  /* What I do: definition list */
+  .pt-defs { max-width: 46rem; display: flex; flex-direction: column; gap: var(--space-6); }
+  .pt-def dt { font-size: var(--text-base); font-weight: 600; color: var(--color-text); }
+  .pt-def dd { font-size: var(--text-base); color: var(--color-text-muted); margin-top: var(--space-1); max-width: 62ch; }
+
+  /* How a referral works: one vertical numbered list */
+  .pt-steps { list-style: none; max-width: 46rem; display: flex; flex-direction: column; gap: var(--space-6); }
+  .pt-step { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-4); align-items: start; max-width: none; }
+  .pt-num { color: var(--color-primary); line-height: 1.25; }
+  .pt-step-t { font-size: var(--text-base); font-weight: 600; color: var(--color-text); line-height: 1.3; }
+  .pt-step-d { font-size: var(--text-base); color: var(--color-text-muted); margin-top: var(--space-1); }
+
+  .pt-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-8);
+    flex-wrap: wrap;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: clamp(var(--space-6), 4vw, var(--space-10));
+  }
+  .pt-cta > div:first-child { max-width: 52ch; }
+  .pt-cta-d { color: var(--color-text-muted); margin-top: var(--space-2); }
+
+  @media (max-width: 760px) {
+    .pt-two { grid-template-columns: 1fr; gap: var(--space-4); }
+    .pt-facts { grid-template-columns: 1fr; gap: var(--space-5); }
+  }
+  .pt-note { max-width: 62ch; margin-top: var(--space-6); color: var(--color-text-muted); font-size: var(--text-sm); }
+</style>

@@ -13,7 +13,7 @@ export function mailto(subject?: string, body?: string): string {
 // The default "or email me" link used next to every primary CTA.
 export const CONTACT_MAILTO = mailto(
   'A manual task I want to automate',
-  "Hi Caleb — here's what my team keeps doing by hand:\n\n(what it is, roughly how often, and which tools are involved)\n\n"
+  "Hi Caleb, here's what my team keeps doing by hand:\n\n(what it is, roughly how often, and which tools are involved)\n\n"
 );
 
 // Canonical CTA labels — use these, don't invent new ones.
